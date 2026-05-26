@@ -33,15 +33,23 @@ public class LinkedDeque<E> implements Deque<E> {
     @Override
     public void addFirst(E element) {
         size += 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        Node<E> newFirstNode = new Node<>(element);
+        Node<E> oldFirstNode = front.next;
+        newFirstNode.prev = front;
+        newFirstNode.next = oldFirstNode;
+        front.next = newFirstNode;
+        oldFirstNode.prev = newFirstNode;
     }
 
     @Override
     public void addLast(E element) {
         size += 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        Node<E> newLastNode = new Node<>(element);
+        Node<E> oldLastNode = back.prev;
+        newLastNode.next = back;
+        newLastNode.prev = oldLastNode;
+        back.prev = newLastNode;
+        oldLastNode.next = newLastNode;
     }
 
     @Override
@@ -50,8 +58,14 @@ public class LinkedDeque<E> implements Deque<E> {
             return null;
         }
         size -= 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        Node<E> result = front.next;
+        Node<E> newFirst = front.next.next;
+        front.next = newFirst;
+        newFirst.prev = front;
+
+        result.next = null;
+        result.prev = null;
+        return result.value;
     }
 
     @Override
@@ -60,8 +74,15 @@ public class LinkedDeque<E> implements Deque<E> {
             return null;
         }
         size -= 1;
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        Node<E> result = back.prev;
+        Node<E> newLast = back.prev.prev;
+
+        back.prev = newLast;
+        newLast.next = back;
+
+        result.next = null;
+        result.prev = null;
+        return result.value;
     }
 
     @Override
@@ -115,7 +136,7 @@ public class LinkedDeque<E> implements Deque<E> {
             return "Unexpected reference: back.next should be <null> but was <" + back.next + ">";
         }
         String message = checkNode(front, -1);
-        if (message != null) {
+        if (message != null) {  
             return message;
         }
         int i = 0;

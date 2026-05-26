@@ -1,5 +1,6 @@
 package minpq;
 
+import java.security.Key;
 import java.util.*;
 
 /**
@@ -33,8 +34,10 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
      * @param elementsAndPriorities each element and its corresponding priority.
      */
     public OptimizedHeapMinPQ(Map<E, Double> elementsAndPriorities) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        this();
+        for(E element: elementsAndPriorities.keySet()){
+            add(element, elementsAndPriorities.get(element));
+        }
     }
 
     @Override
@@ -42,20 +45,48 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
         if (contains(element)) {
             throw new IllegalArgumentException("Already contains " + element);
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        elements.add(new PriorityNode<E>(element, priority));
+        elementsToIndex.put(element, size());
+        swim(elements.size() - 1);
+    }
+
+    private void swim(int k) {
+        while (k > 1 && greater(k/2, k)) {
+            exch(k/2, k);
+            k = k/2;
+        }
+    }
+
+    private void sink(int k) {
+        while (2*k <= size()) {
+            int j = 2*k;
+            if (j < size() && greater(j, j+1)) j++;
+            if (!greater(k, j)) break;
+            exch(k, j);
+            k = j;
+        }
+    }
+
+    private boolean greater(int i, int j) {
+        return elements.get(i).getPriority() - elements.get(j).getPriority() > 0;
+    }
+
+    private void exch(int i, int j) {
+        PriorityNode<E> swap = elements.get(i);
+        elements.set(i, elements.get(j));
+        elementsToIndex.put(elements.get(i).getElement(), i);
+        elements.set(j, swap);
+        elementsToIndex.put(elements.get(j).getElement(), j);
     }
 
     @Override
     public boolean contains(E element) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elementsToIndex.containsKey(element);
     }
 
     @Override
     public double getPriority(E element) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elements.get(elementsToIndex.get(element)).getPriority();
     }
 
     @Override
@@ -63,8 +94,7 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
         if (isEmpty()) {
             throw new NoSuchElementException("PQ is empty");
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elements.get(1).getElement();
     }
 
     @Override
@@ -72,8 +102,12 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
         if (isEmpty()) {
             throw new NoSuchElementException("PQ is empty");
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        E Min = peekMin();
+        exch(1, size());
+        elements.remove(size());
+        elementsToIndex.remove(Min);
+        sink(1);
+        return Min;
     }
 
     @Override
@@ -81,14 +115,21 @@ public class OptimizedHeapMinPQ<E> implements MinPQ<E> {
         if (!contains(element)) {
             throw new NoSuchElementException("PQ does not contain " + element);
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        int index = elementsToIndex.get(element);
+        double oldPriority = elements.get(index).getPriority();
+
+        elements.set(index, new PriorityNode<E>(element, priority));
+        if (priority < oldPriority) {
+            swim(index);
+        } else if (priority > oldPriority) {
+            sink(index);
+        }
+
     }
 
     @Override
     public int size() {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elements.size() - 1;
     }
 
     @Override

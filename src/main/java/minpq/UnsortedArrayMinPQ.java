@@ -41,20 +41,27 @@ public class UnsortedArrayMinPQ<E> implements MinPQ<E> {
         if (contains(element)) {
             throw new IllegalArgumentException("Already contains " + element);
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        elements.add(new PriorityNode<E>(element, priority));
     }
 
     @Override
     public boolean contains(E element) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        for(int i = 0; i < size(); i++){
+            if(elements.get(i).getElement().equals(element)){
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
     public double getPriority(E element) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        for(int i = 0; i < size(); i++){
+            if(elements.get(i).getElement().equals(element)){
+                return elements.get(i).getPriority();
+            }
+        }
+        return 0;
     }
 
     @Override
@@ -62,8 +69,15 @@ public class UnsortedArrayMinPQ<E> implements MinPQ<E> {
         if (isEmpty()) {
             throw new NoSuchElementException("PQ is empty");
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        double Min = Integer.MAX_VALUE;
+        E MinE = elements.get(0).getElement();
+        for(int i = 0; i < size(); i++){
+            if(Min > elements.get(i).getPriority()){
+                Min = elements.get(i).getPriority();
+                MinE = elements.get(i).getElement();
+            }
+        }
+        return MinE;
     }
 
     @Override
@@ -71,8 +85,14 @@ public class UnsortedArrayMinPQ<E> implements MinPQ<E> {
         if (isEmpty()) {
             throw new NoSuchElementException("PQ is empty");
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        E MinE = peekMin();
+        for(int i = 0; i < size(); i++){
+            if(MinE.equals(elements.get(i).getElement())){
+                elements.remove(i);
+                return MinE;
+            }
+        }
+        return MinE;
     }
 
     @Override
@@ -80,14 +100,17 @@ public class UnsortedArrayMinPQ<E> implements MinPQ<E> {
         if (!contains(element)) {
             throw new NoSuchElementException("PQ does not contain " + element);
         }
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        for(int i = 0; i < size(); i++){
+            if(element.equals(elements.get(i).getElement())){
+                elements.get(i).setPriority(priority);
+                return;
+            }
+        }
     }
 
     @Override
     public int size() {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        return elements.size();
     }
 
     @Override

@@ -81,6 +81,22 @@ public abstract class AutocompleteTests {
         results.clear();
         assertEquals(expected, testing.allMatches("Sea"));
     }
+    
+    @Example
+    void simpleTest() {
+        List<CharSequence> terms = List.of(
+            "alpha", "delta", "do", "cats", "dodgy", "pilot", "dog"
+        );
+        CharSequence prefix = "do";
+        List<CharSequence> expected = List.of("do", "dodgy", "dog");
+
+        Autocomplete testing = createAutocomplete(terms);
+        List<CharSequence> actual = testing.allMatches(prefix);
+        assertEquals(expected.size(), actual.size());
+        assertTrue(expected.containsAll(actual));
+        assertTrue(actual.containsAll(expected));
+    }
+
 
     /**
      * Asserts that the reference and testing implementations' {@code allMatches} methods produce

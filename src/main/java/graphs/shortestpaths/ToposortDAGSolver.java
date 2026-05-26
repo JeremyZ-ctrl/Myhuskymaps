@@ -24,8 +24,23 @@ public class ToposortDAGSolver<V> implements ShortestPathSolver<V> {
     public ToposortDAGSolver(Graph<V> graph, V start) {
         edgeTo = new HashMap<>();
         distTo = new HashMap<>();
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        edgeTo.put(start, null);
+        distTo.put(start, 0.0);
+        Set<V> visited = new HashSet<V>();
+        List<V> result = new ArrayList<V>();
+        dfsPostOrder(graph, start, visited, result);
+        Collections.reverse(result);
+        for(V from: result){
+            for(Edge<V> e : graph.neighbors(from)){
+                V to = e.to;
+                double oldDist = distTo.getOrDefault(to, Double.POSITIVE_INFINITY);
+                double newDist = distTo.get(from) + e.weight;
+                if (newDist < oldDist) {
+                    edgeTo.put(to, e);
+                    distTo.put(to, newDist);
+                }
+            }
+        }
     }
 
     /**
@@ -37,8 +52,14 @@ public class ToposortDAGSolver<V> implements ShortestPathSolver<V> {
      * @param result  the destination for adding nodes.
      */
     private void dfsPostOrder(Graph<V> graph, V start, Set<V> visited, List<V> result) {
-        // TODO: Replace with your code
-        throw new UnsupportedOperationException("Not implemented yet");
+        visited.add(start);
+        for(Edge<V> e: graph.neighbors(start)){
+            V to = e.to;
+            if(!visited.contains(to)){
+                dfsPostOrder(graph, to, visited,result);
+            }
+        }
+        result.add(start);
     }
 
     @Override
